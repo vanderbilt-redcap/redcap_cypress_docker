@@ -94,9 +94,10 @@ awk '{ gsub(/"redcap_version": ".*",/, "\"redcap_version\": \"'$redcapVersion'\"
 # Ensure cypress.config.js has been updated to support the new EM test folder naming standard
 awk '{ gsub(/\/automated-tests\//, "/automated[-_]tests/"); print }' cypress.config.js > awk-temp && mv awk-temp cypress.config.js
 
-# We add the "--no" arguments to simplify output for less technical users.
+# We add "--no-save" to prevent minor modifications to package-lock.json (like libc lines).
+# We add the other "--no" arguments to simplify output for less technical users.
 # We don't really care about vulnerabilities since we're not hosting this project
-npm install --no-fund --no-audit 
+npm install --no-save --no-fund --no-audit
 
 rctfPath="../../rctf/"
 if [ -d "$rctfPath" ]; then

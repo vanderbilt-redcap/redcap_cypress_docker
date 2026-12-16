@@ -58,7 +58,7 @@ fi
 # Adam Lewis had an instance where cypress started throwing confusing errors on every feature which was resolved by the following steps:
 [ -f "node_modules" ] && rm node_modules -r
 npm cache clean --force
-npm install --no-fund --no-audit
+npm install --no-save --no-fund --no-audit
 cd ..
 
 echo
