@@ -97,12 +97,15 @@ awk '{ gsub(/\/automated-tests\//, "/automated[-_]tests/"); print }' cypress.con
 # We add "--no-save" to prevent minor modifications to package-lock.json (like libc lines).
 # We add the other "--no" arguments to simplify output for less technical users.
 # We don't really care about vulnerabilities since we're not hosting this project
-npm install --no-save --no-fund --no-audit
+npmInstallCommand="npm install --no-save --no-fund --no-audit"
 
 rctfPath="../../rctf/"
 if [ -d "$rctfPath" ]; then
-    npm link $rctfPath
+    # Appending the path to the local copy of rctf is equivalent to running "npm link $rctfPath" after "npm install"
+    npmInstallCommand="$npmInstallCommand $rctfPath"
 fi
+
+$npmInstallCommand
 
 npm explore rctf -- npm run generate:hints
 
