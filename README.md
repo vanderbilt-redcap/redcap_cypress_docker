@@ -79,6 +79,7 @@ A developer needs the following software on their machine before installing this
 ### Developer Toolkit Installation Instructions:
 
 1. Open a console (Git Bash on Windows, Terminal on Mac).
+    - Keep in mind that VS Code's default shell on Windows is Powershell, which is not supported. You may want to change the default to Git Bash via the `Select Default Profile` option.
 1. Navigate to the directory where you want this project to live (e.g. your home directory).  If you don't have experience navigating between different directories in a terminal, ask the AI of your choice to teach you. 
 1. Run the following command to download a copy of this project to the current directory in your terminal:
     - `git clone git@github.com:vanderbilt-redcap/redcap_cypress_docker.git`
